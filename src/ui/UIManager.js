@@ -1,9 +1,10 @@
 import { CONFIG } from '../config.js'
 import { ScoreArchive } from '../systems/ScoreArchive.js'
+import { MiniEmitter } from '../utils/MiniEmitter.js'
 
-export class UIManager {
+export class UIManager extends MiniEmitter {
   constructor() {
-    this._listeners = {}
+    super()
     
     this.stageIndicator = document.getElementById('stage-indicator')
     this.progressText = document.getElementById('progress-text')
@@ -50,17 +51,6 @@ export class UIManager {
     
     this._bindButtons()
     this._renderHistory()
-  }
-  
-  on(event, callback) {
-    if (!this._listeners[event]) this._listeners[event] = []
-    this._listeners[event].push(callback)
-  }
-  
-  _emit(event, data) {
-    if (this._listeners[event]) {
-      for (const cb of this._listeners[event]) cb(data)
-    }
   }
   
   _bindButtons() {

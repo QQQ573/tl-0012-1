@@ -1,25 +1,14 @@
 import { CONFIG } from '../config.js'
+import { MiniEmitter } from '../utils/MiniEmitter.js'
 
-export class GameState {
+export class GameState extends MiniEmitter {
   constructor() {
+    super()
     this._stage = 0
     this._progress = 0
     this._stemCount = 0
     this._canBind = false
     this._score = 0
-    
-    this._listeners = {}
-  }
-  
-  on(event, callback) {
-    if (!this._listeners[event]) this._listeners[event] = []
-    this._listeners[event].push(callback)
-  }
-  
-  _emit(event, data) {
-    if (this._listeners[event]) {
-      for (const cb of this._listeners[event]) cb(data)
-    }
   }
   
   get stage() { return this._stage }

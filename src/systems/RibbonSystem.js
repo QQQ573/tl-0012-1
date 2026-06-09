@@ -1,8 +1,10 @@
 import * as THREE from 'three'
 import { CONFIG } from '../config.js'
+import { MiniEmitter } from '../utils/MiniEmitter.js'
 
-export class RibbonSystem {
+export class RibbonSystem extends MiniEmitter {
   constructor(sceneManager, physicsWorld) {
+    super()
     this.sceneManager = sceneManager
     this.physicsWorld = physicsWorld
     
@@ -14,8 +16,6 @@ export class RibbonSystem {
     this.ribbonMesh = null
     this.bowMesh = null
     
-    this._listeners = {}
-    
     this._bindAnimationTime = 0
     this._bindDuration = 1.5
     this._currentForce = 0
@@ -23,17 +23,6 @@ export class RibbonSystem {
     
     this._breakCheckInterval = 0.3
     this._breakTimer = 0
-  }
-  
-  on(event, callback) {
-    if (!this._listeners[event]) this._listeners[event] = []
-    this._listeners[event].push(callback)
-  }
-  
-  _emit(event, data) {
-    if (this._listeners[event]) {
-      for (const cb of this._listeners[event]) cb(data)
-    }
   }
   
   startBinding(stems, foam) {

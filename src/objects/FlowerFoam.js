@@ -1,9 +1,11 @@
 import * as THREE from 'three'
 import * as CANNON from 'cannon-es'
 import { CONFIG } from '../config.js'
+import { MiniEmitter } from '../utils/MiniEmitter.js'
 
-export class FlowerFoam {
+export class FlowerFoam extends MiniEmitter {
   constructor(sceneManager, physicsWorld) {
+    super()
     this.sceneManager = sceneManager
     this.physicsWorld = physicsWorld
     
@@ -11,18 +13,6 @@ export class FlowerFoam {
     this.foamBody = null
     this.insertedStems = []
     this.insertPoints = []
-    this._listeners = {}
-  }
-  
-  on(event, callback) {
-    if (!this._listeners[event]) this._listeners[event] = []
-    this._listeners[event].push(callback)
-  }
-  
-  _emit(event, data) {
-    if (this._listeners[event]) {
-      for (const cb of this._listeners[event]) cb(data)
-    }
   }
   
   createFoam() {

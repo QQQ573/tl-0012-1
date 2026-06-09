@@ -1,21 +1,10 @@
 import { CONFIG } from '../config.js'
+import { MiniEmitter } from '../utils/MiniEmitter.js'
 
-export class ScoringSystem {
+export class ScoringSystem extends MiniEmitter {
   constructor() {
-    this._listeners = {}
-    
+    super()
     this.reset()
-  }
-  
-  on(event, callback) {
-    if (!this._listeners[event]) this._listeners[event] = []
-    this._listeners[event].push(callback)
-  }
-  
-  _emit(event, data) {
-    if (this._listeners[event]) {
-      for (const cb of this._listeners[event]) cb(data)
-    }
   }
   
   reset() {
